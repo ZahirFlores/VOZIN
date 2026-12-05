@@ -196,18 +196,18 @@ $$
 
 | Símbolo | Significado | Valor |
 |---|---|---|
-| $\mathbf{R}$ | Ruido del acelerómetro | $0.03^2\,\mathbf{I}$ |
-| $\mathbf{Q}$ | Ruido del proceso (cuánto se desvía el giroscopio) | $10^{-6}\,\Delta t\;\mathbf{I}$ |
-| $\mathbf{P}_0$ | Covarianza inicial | $0.1\,\mathbf{I}$ |
-| Condición | Solo se corrige si la mano **no está acelerando fuerte**: la norma del acelerómetro debe estar a menos de 0.25 g de 1 g, es decir $\lvert\,\lVert\mathbf{a}\rVert - 1\,\rvert < 0.25$ | — |
+| $\mathbf{R}$ | Ruido del acelerómetro | $0.03^2\mathbf{I}$ |
+| $\mathbf{Q}$ | Ruido del proceso (cuánto se desvía el giroscopio) | $10^{-6}\Delta t\mathbf{I}$ |
+| $\mathbf{P}_0$ | Covarianza inicial | $0.1\mathbf{I}$ |
+| Condición | Solo se corrige si la mano **no está acelerando fuerte**: la norma del acelerómetro debe estar a menos de 0.25 g de 1 g, es decir $\lvert\lVert\mathbf{a}\rVert - 1\rvert < 0.25$ | — |
 
-**Por qué la condición:** el acelerómetro mide gravedad **más** la aceleración propia de la mano. Si $\|\mathbf{a}\|$ se aleja de 1 g, la lectura ya no es solo gravedad y corregir con ella **empeoraría** la estimación. En esos instantes el filtro confía solo en el giroscopio.
+**Por qué la condición:** el acelerómetro mide gravedad **más** la aceleración propia de la mano. Si $\lVert \mathbf{a}\rVert$ se aleja de 1 g, la lectura ya no es solo gravedad y corregir con ella **empeoraría** la estimación. En esos instantes el filtro confía solo en el giroscopio.
 
 ### De cuaternión a ángulos
 
 $$
-\text{roll} = \operatorname{atan2}(h_y, h_z), \qquad
-\text{pitch} = \operatorname{atan2}\!\big(-h_x,\ \sqrt{h_y^2 + h_z^2}\big)
+\text{roll} = \mathrm{atan2}(h_y, h_z), \qquad
+\text{pitch} = \mathrm{atan2}\!\big(-h_x,\ \sqrt{h_y^2 + h_z^2}\big)
 $$
 
 ### Sesgo del giroscopio
