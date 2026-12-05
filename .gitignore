@@ -1,0 +1,19 @@
+# Android
+*.iml
+.gradle/
+local.properties
+build/
+.idea/
+*.apk
+*.aab
+captures/
+# Arduino
+*.bin
+*.elf
+# Sistema
+.DS_Store
+Thumbs.db
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
