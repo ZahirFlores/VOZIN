@@ -40,27 +40,20 @@
 #include "freertos/queue.h"
 #include "freertos/event_groups.h"
 
-// ---------------- AJUSTA ESTO ----------------
+// ---------------- AJUSTES ----------------
 #define SENSORES_SIMULADOS 0    // 1 = datos falsos (para probar sin sensores)
 #define USAR_ADS1115 1          // 1 = pulgar, índice, medio y meñique por el ADS1115; el anular directo al ESP32
 
 const int NUM_FLEX = 5;
 const int PINES_FLEX[NUM_FLEX] = {36, 39, 34, 35, 32};  // pulgar (VP), índice (VN), medio, anular, meñique, según la PCB (todos ADC1)
-// Con USAR_ADS1115 = 1 solo se usa PINES_FLEX[3] (el anular). Canales del ADS: A0 pulgar, A1 índice, A2 medio, A3 meñique.
-// Con USAR_ADS1115 = 1: para cada POSICIÓN del conector (J3, J4, J5, J6, J7) dice qué canal del ADS lee su señal,
-// o -1 si esa posición se lee directo del pin de la ESP32 (PINES_FLEX). Debe coincidir con tus cables:
-//   posición:        J3  J4  J5  J6  J7
+
 #define PULGAR_DIRECTO 1        // 1 = el pulgar (J3) se lee directo de GPIO36 y NO por el canal A0 del ADS (prueba: ¿falla el canal A0 o el sensor/conector?)
 #if PULGAR_DIRECTO
 const int8_t CANAL_ADS[NUM_FLEX] = {-1, 1,  2, -1,  3};   // J3 directo (GPIO36), A1->J4, A2->J5, J6 directo (GPIO35), A3->J7
 #else
 const int8_t CANAL_ADS[NUM_FLEX] = {0,  1,  2, -1,  3};   // A0->J3, A1->J4, A2->J5, A3->J7, J6 directo (GPIO35)
 #endif
-// Con PULGAR_DIRECTO = 1 el pulgar lee ~1800-2100 (escala de 12 bits como el anular). Si sigue en 0, el problema NO es el ADS:
-// es el sensor, su cable/soldadura o el conector J3. En ese caso, si un dedo tiene que quedarse en 0, que sea el pulgar.
-// Si quieres que el directo sea otro conector, cambia el -1 de lugar y mueve el cable del ADS a ese conector.
-// Orden de los dedos de ESTE guante: para cada dedo (pulgar, índice, medio, anular, meñique) dice de qué
-// POSICIÓN de conector (0=J3, 1=J4, 2=J5, 3=J6, 4=J7) viene su sensor. Normal = {0, 1, 2, 3, 4}.
+
 const uint8_t POS_DE_DEDO[NUM_FLEX] = {0, 1, 2, 3, 4};
 
 const int PIN_LED = 2;          // LED: encendido cuando la mano derecha tiene "hablar" activo
