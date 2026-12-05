@@ -166,7 +166,6 @@ Esta es una tabla de lo que **sí se midió** y lo que no. No publicamos cifras 
 - Sin magnetómetro no hay rumbo (yaw): solo roll y pitch.
 - ESP-NOW va por difusión y sin cifrar.
 - El aprendizaje es personal: las señas de una persona no se transfieren a otra.
-- Los guantes se alimentan por USB (la batería está fuera del alcance de esta versión).
 
 ## 👥 Equipo
 
