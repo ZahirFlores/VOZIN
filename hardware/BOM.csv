@@ -1,0 +1,13 @@
+pieza,cantidad_por_mano,cantidad_total,notas
+ESP32 DevKit 30 pines (ESP-WROOM-32),1,2,Placa "ESP32 Dev Module" en Arduino IDE; pines macho soldados hacia abajo
+Sensor flexible (flex sensor),5,10,uno por dedo
+Resistencia 22 kOhm,5,10,divisor de voltaje con cada sensor (R1 a R5 en la PCB)
+Modulo MPU6050 (GY-521),1,2,direccion I2C 0x68 (AD0 a GND)
+Modulo ADS1115,1,2,direccion I2C 0x48; lee 4 dedos por mano (A0 a A3)
+PCB propia (KiCad Rev B),1,2,ver hardware/pcb
+Tira de pines hembra 30 pines,2,4,sockets J1 y J2 para la ESP32
+Pines macho,1 juego,2 juegos,para la ESP32 y los modulos
+Guante de tela,1,2,base para montar sensores y la placa
+Cable USB de datos,1,2,alimentacion y programacion
+Bateria LiPo + divisor 100k/100k,0,0,NO se usa en esta version (alimentacion por USB)
+Motor de vibracion + transistor,0,0,opcional y no usado (TIENE_VIBRADOR 0)
