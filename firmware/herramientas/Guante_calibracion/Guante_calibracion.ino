@@ -1,27 +1,10 @@
 // Guante Traductor - Calibración y prueba de sensores flex
-//
-// Circuito por dedo: 3.3V -> sensor flex -> pin ADC -> resistencia fija -> GND
-// (cambia la posición si tu divisor es al revés; el código funciona igual)
-// Pon un capacitor de 100 nF (104) entre cada pin ADC y GND, lo más cerca del ESP32.
-//
-// Pines ADC1 (los únicos fiables): 32, 33, 34, 35, 36, 39
-//
-// COMANDOS (escríbelos en el Monitor Serie a 115200 y presiona Enter):
-//   a = guardar posición ABIERTA (mano abierta, dedo estirado)
-//   c = guardar posición CERRADA (puño, dedo doblado)
-//   s = guardar la calibración en la memoria (sobrevive al apagado)
-//   m = alternar la salida: valores en cuentas <-> porcentaje de doblez
-//   r = medir el ruido con el sensor QUIETO (útil para comparar antes/después de un cambio)
-//
-// Para ver la gráfica abre Herramientas -> Trazador serie (Serial Plotter).
-// Si el IDE no deja tener Monitor y Trazador abiertos a la vez, calibra en el Monitor
-// y luego cambia al Trazador.
 
 #include <Preferences.h>
 
 #define USAR_KALMAN 0   // 0 = suavizado exponencial (EMA), 1 = filtro de Kalman 1D
 
-const int NUM = 1;               // pon 5 cuando armes los 5 dedos
+const int NUM = 1;               // poner 5 cuando se armen los 5 dedos
 const int pines[NUM] = {32};     // ejemplo con 5 dedos: {32, 33, 34, 35, 36}
 
 const int MUESTRAS = 16;         // lecturas que se promedian en cada ciclo
