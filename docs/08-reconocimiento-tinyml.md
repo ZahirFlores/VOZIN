@@ -98,7 +98,7 @@ Si la ventana actual está **lejos de todo** lo que se grabó, no es una seña y
 
 1. Para cada ejemplo $a$, se busca la distancia al ejemplo más cercano **de la misma seña pero de otra toma**.
 2. Se toma el **percentil 90** de esas distancias.
-3. Umbral $= \max(1.8 \times P_{90},\ 3)$.
+3. Umbral $= \max(1.8 \times P_{90}, 3)$.
 4. Si hay menos de 4 distancias disponibles (muy pocos datos), se usa **8** fijo.
 
 Así el umbral refleja qué tan **consistente es esa persona** repitiendo sus señas: una persona muy constante tiene un umbral estricto, una más variable uno más holgado.
