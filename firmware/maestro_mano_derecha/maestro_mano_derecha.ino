@@ -70,7 +70,7 @@
 #define CHAR_DATA_UUID "1c95d5e3-d8f7-413a-bf3d-7a2e5d7be87e"
 #define CHAR_CMD_UUID  "d2f1b6c4-7a3e-4f0b-9e41-6b8a2c5d9f13"
 
-// ---------------- AJUSTA ESTO ----------------
+// ---------------- AJUSTES ----------------
 #define SENSORES_SIMULADOS 0    // 1 = datos falsos (para probar sin sensores)
 #define USAR_ADS1115 1          // 1 = pulgar, índice, medio y meñique por el ADS1115; el anular directo al ESP32
 #define MAESTRO_ES_DERECHA 1    // 1 = esta ESP32 (la que habla con el celular) va en la mano DERECHA; la esclava va en la izquierda
@@ -78,16 +78,9 @@
 const int NUM_FLEX = 5;
 const int PINES_FLEX[NUM_FLEX] = {36, 39, 34, 35, 32};  // pulgar (VP), índice (VN), medio, anular, meñique, según la PCB (todos ADC1)
 // Con USAR_ADS1115 = 1 solo se usa PINES_FLEX[3] (el anular). Canales del ADS: A0 pulgar, A1 índice, A2 medio, A3 meñique.
-// Con USAR_ADS1115 = 1: para cada POSICIÓN del conector (J3, J4, J5, J6, J7) dice qué canal del ADS lee su señal,
-// o -1 si esa posición se lee directo del pin de la ESP32 (PINES_FLEX). Debe coincidir con tus cables:
-//   posición:        J3  J4  J5  J6  J7
+
 const int8_t CANAL_ADS[NUM_FLEX] = {0,  1,  2, -1,  3};   // A0->J3, A1->J4, A2->J5, A3->J7, J6 directo (GPIO35)
-// Si quieres que el directo sea otro conector, cambia el -1 de lugar y mueve el cable del ADS a ese conector.
-// Orden de los dedos de ESTE guante: para cada dedo (pulgar, índice, medio, anular, meñique) dice de qué
-// POSICIÓN de conector (0=J3, 1=J4, 2=J5, 3=J6, 4=J7) viene su sensor.  Debe coincidir con dónde enchufaste cada sensor.
-//   Normal (sin reflejar):                    {0, 1, 2, 3, 4}
-//   Reflejado completo (J3=meñique ... J7=pulgar): {4, 3, 2, 1, 0}
-//   Reflejado, con índice en J4 y anular en J6 (el anular queda en el pin directo, J6): {4, 1, 2, 3, 0}
+
 const uint8_t POS_DE_DEDO[NUM_FLEX] = {4, 1, 2, 3, 0};
 
 const int PIN_LED = 2;          // LED que indica "hablar" activo (el LED azul de la placa)
