@@ -15,7 +15,7 @@
 | Funcionamiento de extremo a extremo | ✅ Demostrado | Video de funcionamiento |
 | Precisión por seña / matriz de confusión | ⚠️ No medida de forma formal | — |
 | Latencia de punta a punta | ⚠️ No medida de forma formal | — |
-| Autonomía | No aplica | Los guantes se alimentan por USB |
+| Autonomía | Parcial | Los guantes se alimentan por USB, sin embargo la PCB está hecha para conectar una batería lipo de 3.7v y un elevador a 5v|
 
 > **COMPLETAR (equipo):** si hicieron pruebas con números (aciertos de una sesión, tiempos), agréguenlos aquí con la fecha y las condiciones. Una tabla sencilla con 10 repeticiones por seña ya es evidencia válida.
 
