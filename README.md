@@ -34,10 +34,10 @@ Lo que lo hace distinto: **cada persona enseña sus propias señas dentro de la 
 
 ## 🎬 Demo
 
-> **COMPLETAR:** enlace al video de funcionamiento y, si se puede, un GIF corto en `docs/img/demo.gif`.
+>  Enlace al video de funcionamiento
 >
 > ```markdown
-> [![Video del funcionamiento](docs/img/demo.gif)](URL_DEL_VIDEO)
+> [![Video del funcionamiento]](https://youtube.com/shorts/jl56liyvFJ0?si=bdkL3tUt-tAU-kqu)
 > ```
 
 ## 🧩 Arquitectura
