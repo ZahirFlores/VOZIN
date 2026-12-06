@@ -37,7 +37,7 @@ Lo que lo hace distinto: **cada persona enseña sus propias señas dentro de la 
 >  Enlace al video de funcionamiento
 >
 > ```markdown
-> (https://youtube.com/shorts/jl56liyvFJ0?si=bdkL3tUt-tAU-kqu)
+> https://youtube.com/shorts/jl56liyvFJ0?si=bdkL3tUt-tAU-kqu
 > ```
 
 ## 🧩 Arquitectura
